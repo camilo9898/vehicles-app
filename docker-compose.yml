@@ -1,0 +1,22 @@
+version: '3.5'
+
+services:
+  postgres:
+    images: postgres:15
+    container_name: postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWOR: postgres
+      POSTGRES_DB: vehicles
+    ports:
+      -"5432:5432"
+    volumes:
+      - postgre_data:var/lib/postgresql/data
+  node.js:
+    images: node:18
+    container_name: node-container
+    restart: always
+    command tail -f /dev/null
+    ports:
+      -"3000:3000"
